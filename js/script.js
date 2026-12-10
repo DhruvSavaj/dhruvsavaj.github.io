@@ -79,6 +79,32 @@
     });
   }
 
+  /* ------------------------------------------------------------ theme switch */
+
+  var themeBtn = document.getElementById('themeToggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    var dark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#1b1934' : '#eceaff');
+    if (themeBtn) {
+      var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+    }
+  }
+
+  if (themeBtn) {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+    themeBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) { }
+    });
+  }
+
   /* ------------------------------------------------------------ footer year */
 
   var year = document.getElementById('year');

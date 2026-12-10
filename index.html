@@ -8,13 +8,24 @@
   <meta name="description"
     content="Full stack developer with 7+ years building backend and web systems for fintech and SaaS products using C#, ASP.NET Core, Angular, React, PostgreSQL and Azure.">
   <meta name="author" content="Dhruv Savaj">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="#eceaff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dhruv Savaj — Full Stack Developer">
   <meta property="og:description"
     content="7+ years building backend and web systems for fintech and SaaS. C#, .NET, Angular, React, PostgreSQL, Azure.">
   <meta property="og:url" content="https://dhruvsavaj.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    // Apply the saved theme before first paint so the page doesn't flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) { }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -29,13 +40,6 @@
         <span class="brand-name">Dhruv Savaj</span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false"
-        aria-controls="primaryNav">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
       <nav class="nav" id="primaryNav" aria-label="Primary">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
@@ -43,6 +47,28 @@
         <a href="#education">Education</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"
+          title="Switch to dark theme">
+          <svg class="ico icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linejoin="round" />
+          </svg>
+          <svg class="ico icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false"
+          aria-controls="primaryNav">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
